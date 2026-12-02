@@ -1,0 +1,98 @@
+{% extends '_layout.jinja2' %}
+
+{% block content %}
+  <article>
+    <header>
+      <h2>Journey Book: November 2026</h2>
+      <aside><time datetime="2026-12-02">December 2, 2026</time>, by grewn0uille</aside>
+      <p>
+        First month with pull requests closed, weather is getting
+        colder, let’s see what we worked on ☃️
+      </p>
+    </header>
+
+    <section>
+      <h3>About Code</h3>
+
+      <p>
+        This month, we released <a href="https://github.com/Kozea/Pyphen/releases/tag/0.19.0">Pyphen 0.19.0</a>.
+        This version includes a new dictionary for Ligurian language and allows to modify the <code>LANGUAGES</code> dictionary
+        so external dictionaries can be easily used.
+      </p>
+      <p>
+        We also worked on improving <a href="https://github.com/Kozea/WeasyPrint/pull/3011">support of the <code>text-anchor</code> SVG property</a>.
+        There are often issues with this and we took time to have something cleaner and simpler.
+        Hopefuly, we won’t have new issues 🤞.
+      </p>
+      <p>
+        That’s been one month since we closed pull requests on
+        WeasyPrint and its dependencies, and honestly, it’s so much
+        better for us.
+      </p>
+      <p>
+        We now have time to work on topics we want and not spending
+        all our time in reviewing doubtful "contributions".
+      </p>
+      <p>
+        We still don’t know how long it’ll stay like this, but we
+        really think it was a good choice to keep having fun with
+        maintaining WeasyPrint!
+      </p>
+    </section>
+
+    <section>
+      <h3>Not About Code</h3>
+
+      <p>
+        We went to and organised the monthly local Python meetup. This
+        month was about taking about the PyConFR that happened in
+        October. We have been able to present the event to people who
+        didn’t know about it, and PyConFR participants have shared
+        things they learnt during the event 🐍.
+      </p>
+      <p>
+        Still about event, Lucie gave a talk abut the impact of AI in our lives of open source maintainers at <a href="https://capitoledulibre.org/">Capitole du Libre</a>.
+        Support of the talk are available <a href="https://github.com/CourtBouillon/presentations/releases/tag/pycontogo-2026">on GitHub</a>, in French.
+        We’ll keep you up-to-date when the video is available.
+      </p>
+      <p>
+        In this talk, we have several statistics related to
+        contributions on WeasyPrint 📊, and we really think it’d be worth
+        it to write an article with these data!
+      </p>
+    </section>
+
+    <section>
+      <h3>Interesting Reading and Watching</h3>
+
+      <p>
+        The interesting reading and watching of this month, we got two articles:
+      </p>
+      <ul>
+        <li><a href="https://ryancheley.com/2026/08/17/what-if-maintainer-burnout-isn-t-burnout/">What if Maintainer Burnout Isn't Burnout — Ryan Cheley</a>,</li>
+        <li><a href="https://wasp.sh/blog/2026/08/13/advice-for-contributing-in-2026">A Maintainer's Advice on Contributing to Open Source in 2026 — Martin Sosic</a>.</li>
+      </ul>
+
+      <p>
+        Both articles talk about the troubles in these time to maintain open source software.
+      </p>
+      <p>
+        The one of Martin Sosic is more destinate to contributors, but
+        he puts words on things we have to deal with but didn’t really
+        worded yet.
+      </p>
+      <p>
+        Ryan Cheley talks about the "why" of maintaining open source
+        software, how we’re losing it and what we (as maintainers and
+        contributors) can try to do.
+      </p>
+      <p>
+        The two articles work well together!
+      </p>
+
+      <p>
+        See you next month for another Journey Book entry 💜
+      </p>
+    </section>
+  </article>
+{% endblock content %}
