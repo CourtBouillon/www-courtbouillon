@@ -1,0 +1,452 @@
+{% extends '_layout.jinja2' %}
+
+{% block content %}
+  <article>
+    <header>
+      <h2>Impact of Generative AI on open source maintainers</h2>
+      <aside><time datetime="2026-12-15">December 15, 2026</time>, by grewn0uille</aside>
+      <p>
+        from our point of view of WeasyPrint developers.
+      </p>
+    </header>
+
+    <section>
+      <h3>Why this Article?</h3>
+
+      <p>
+        In July this year, we had the feeling that our daily routine
+        was only reviewing and rewriting pull requests (PRs).
+      </p>
+      <p>
+        To know if it was only a feeling or a reality, we had a look
+        at the number of PRs we handled this month. This leads to
+        several things:
+      </p>
+      <ul>
+        <li><a href="{{ url_for('page', page='code-of-conduct', _anchor='guidelines-for-contributors') }}">contribution guidelines</a>,</li>
+        <li>limitation on the number of PRs opened,</li>
+        <li>an <a href="{{ url_for('blog', article='00070-how-new-contributors-devour-open-source') }}">article</a> about the new type of contributors,</li>
+        <li>a <a href="https://github.com/CourtBouillon/presentations/releases/tag/pycontogo-2026">talk</a> with statistics and how Generative AI impacts us.</li>
+      </ul>
+
+      <p>
+        The guidelines and the article are on our website, in English.
+        But the talk is in French, and we think that it'd be also
+        interesting for non-french speakers.
+      </p>
+      <p>
+        Why do we think that? Because we really want to share our
+        experience, how we're feeling these days, and some numbers.
+      </p>
+
+      <p>
+        Disclaimer 1: if you’re a happy AI user, glad for you. We
+        don’t want to hear how AI is so wonderful if you know how to
+        use it. It’s false.
+      </p>
+      <p>
+        Disclaimer 2: when saying AI, it’s about Generative AI and
+        LLMs. No need to come and defend small specific local models,
+        or contouring detection in medecine, or automatic
+        categorisation of articles…
+      </p>
+    </section>
+
+    <section>
+      <h3>Why we do Open Source?</h3>
+
+      <p>
+        As you may know WeasyPrint has been created in 2011, by Guillaume and
+        Simon, to handle documents generation in our previous company.
+      </p>
+      <p>
+        They were already familiar to free and open source software
+        (FOSS), had already contributed to various tools and used a
+        lot of open source software.
+      </p>
+      <p>
+        And <strong>WeasyPrint has been a free and open source
+        software since the beginning</strong>. 
+      </p>
+      <p>
+        During this time, I, Lucie, was finishing my highschool, had
+        no idea that I'll be doing software development later and
+        absolute no idea what the fuck is FOSS. My first conscious
+        experience with FOSS wasn't the code, it was the PyConFR 2015
+        that took place in my school. <strong>It was the community.</strong>
+        And thus, I ends up working at the same company as Guillaume
+        and Simon (who wasn't there when I arrived).
+      </p>
+      <p>
+        My first commits to WeasyPrint were in 2019. I didn't
+        understand a lot (do I now?), but it was nice to think that I
+        do something that was <strong>useful for other people</strong>,
+        not just the company I was working on. Honnestly, coding isn't
+        my favourite part. I prefer reading specifications to
+        understand things and organising events so people can have
+        nice time meeting each others and sharing knowledge and
+        stories.
+      </p>
+      <p>
+        <strong>We do open source because it's nice to interact online
+          with people using our software, meet some of them in real
+          life.</strong>
+        Indeed having WeasyPrint to run smoothly is nice, having
+        elegant solutions to complex problems is cool, but it still
+        <strong>deeply human-related</strong>.
+      </p>
+      <p>
+        Else, what would be the interest to share code? It just could
+        lay on our computers and that's all.
+      </p>
+      <p>
+        A few years after, we left and created CourtBouillon to make
+        doing FOSS our daily job.
+      </p>
+    </section>
+
+    <section>
+      <h3>Some Statistics</h3>
+
+      <p>
+        The numbers presented are only on WeasyPrint, not its dependencies.
+      </p>
+
+      <h4>Pull Requests</h4>
+      <p>
+        But hey, let's move to July 2026.
+      </p>
+      <p>
+        So we had the feeling to only reviewing, rewriting and closing PRs.
+      </p>
+      <p>
+        Was it only a feeling, or a reality? In July, we treated 43
+        external PRs (meaning they come from people outside
+        CourBouillon).
+      </p>
+      <p>
+        We don't track the time we spend on dealing with PRs, but we
+        have something to compare this number to: the number of
+        external PRs received during the whole 2025 year.
+      </p>
+      <p>
+        In 2025, we received 40 externals PRs. That means that <strong>in
+        July this year, we handled more external PRs than in the whole
+        previous year</strong>.
+      </p>
+      <figure>
+        <embed src="{{ url_for('static', filename='graphs/00079-pulls_total_maintainers_not_maintainers.svg') }}" />
+
+        <figcaption>
+          Evolution of internal/external PRs along the years (data from 10/23/2026).
+        </figcaption>
+      </figure>
+
+      <p>
+        But maybe all these contributions are useful and help WeasyPrint to be better?
+      </p>
+      <p>
+        Unfortunately, no.
+      </p>
+      <p>
+        We go deeper with numbers and had a look at the number of PRs
+        that was merged or closed (meaning they're not accepted).
+      </p>
+      <figure>
+        <embed src="{{ url_for('static', filename='graphs/00079-pulls_total.svg') }}" />
+
+        <figcaption>
+          Evolution of PRs status along the years (data from 10/23/2026).
+        </figcaption>
+      </figure>
+
+      <p>
+        While the number of external PRs increases, the ratio of merged PRs goes down.
+      </p>
+      <p>
+        On the 63 closed PRs this year, 61 are external. In other
+        words, only <strong>39% of the external PRs we got have been been
+        merged</strong>. And many of them has been reworked anyway
+        before being merged.
+      </p>
+      <p>
+        To be able to review a PR, ask for details, request changes if
+        needed and to finally accept it or not, we have several
+        things to do:
+      </p>
+      <ul>
+        <li>understand the issue the PR aims to solve,</li>
+        <li>read and understand the related specification(s) (that can be HTML, CSS, PDF, PDF variants),</li>
+        <li>understand those specification(s),</li>
+        <li>check if the PR solves the issue is claiming to solve,</li>
+        <li>check if the modification doesn't bring new issues.</li>
+      </ul>
+      <p>
+        <strong>All of that takes time.</strong> For a small typo in the documentation,
+        it's fast. But it's rarely small typo in the documentation and
+        thus requires a lot of time. When we do that, we don't do
+        something else. And when it's most of the PRs received, <strong>it
+        doesn't help the project</strong>.
+      </p>
+      
+      <h4>Security Reports</h4>
+      <p>
+        Another thing we have to take care when doing software is security.
+      </p>
+      <p>
+        If you spot a security issue, you can reported it so it can be fixed.
+      </p>
+      <p>
+        Security reports are less visible than PRs. While PRs are
+        public, security reports are only visible when accepted and
+        so, all the refused ones remain visible only for maintainers.
+      </p>
+      <p>
+        A security report is more critical than a regular PR or a
+        regular issue, because it's security. The work when receiving
+        a security report is more or less the same as for a PR, but
+        with even more precaution.
+      </p>
+      <p>
+        When we received a security report, we have to understand what
+        the issue is, check if the issue is really a security issue,
+        and find a way to fix it (if it is indeed a security issue).
+        Then we can ask for a CVE so when published so the security
+        issue is referenced.
+      </p>
+      <p>
+        <strong>Between 2011 (the year WeasyPrint was created) and 2025, we got
+          3 security reports</strong> and only one of them has been validated.
+      </p>
+      <p>
+        <strong>In 2026 (data from 12/10/2026), we received 41 security
+          reports.</strong> 4 have been accepted. If you like percentages, that
+        mean that <strong>almost 90% of these reports were useless</strong>.
+        Also a no-fun fact, while writing this article, 6 security
+        reports have been opened and rejected.
+      </p>
+      <p>
+        As you can observe, the number of security reports received
+        increases a lot while the ratio of accepted reports goes down
+        down down.
+      </p>
+      <p>
+        Same as the PRs, all the time we take to treat these security
+        reports it's time we can't take to do something else. And when
+        it's most of the security reports that are refused, <strong>it doesn't
+        help the project</strong>.
+      </p>
+    </section>
+
+    <section>
+      <h3>What Mesures did we Take and How do we feel Today?</h3>
+      
+      <p>
+        A thing that hasn't been said in the previous section is that
+        PRs are opened before any discussion. The code is sent to us
+        and we have to guess. To guess why, to guess how to reproduce
+        the issue the PR claims to fix, to guess if it's a real issue,
+        to guess the answer to the questions we asked to contributors
+        because they don't answer (and when they do answer, they just
+        agree with us). <strong>What's the point?</strong>
+      </p>
+      <p>
+        So in July, we added <a href="{{ url_for('page', page='code-of-conduct', _anchor='guidelines-for-contributors') }}">contributions guidelines</a>
+        (for issues, PRs and comments) and limited the number of PRs a
+        contributor can open to 1.
+      </p>
+      <p>
+        We didn't have contributions guidelines before because we think
+        that it adds a layer of complexity to contribute to a project,
+        so we tried to kept them simple:
+      </p>
+      <ul>
+        <li>Use your own words, write with your keyboard.</li>
+        <li>Stay short: a few lines are often enough. Don’t use long chapters with titles.</li>
+        <li>Don’t open a pull request if you have another pull request opened on our projects.</li>
+        <li>Report real bugs you have in real life. Attach a short sample that shows the bug.</li>
+        <li>Ask before sending code. Open an issue or write a comment and wait for more information.</li>
+      </ul>
+      <p>
+        <strong>At the beginning, we were quite happy with these guidelines</strong>,
+        they’re easy to apply. We were able to close PRs without
+        loosing time to wonder if it’s an interesting one or not.
+      </p>
+      <p>
+        The limited number of opened PRs per account also helped us a
+        lot to reduce the number of new PRs (in case you wonder,
+        opening several PRs in the same day it’s probably not "real
+        engineering work").
+      </p>
+      <p>
+        For the security reports, it’s harder to apply these rules
+        because we can’t take the risk of maybe missing something
+        important. We still have to check (and it can be very time
+        consuming) if there is a real security issue or not.
+      </p>
+      <p>
+        Anyway, it gave us time to do things we’re actually think it’s
+        interesting for the project, to choose these things and, most
+        of all, <strong>it brang fun back</strong>.
+      </p>
+
+      <p>
+        <strong>But the relief was brief.</strong>
+      </p>
+
+      <p>
+        Maybe it was just because it was August and that there is less
+        activity in general on this period. We’ll probably never know.
+      </p>
+      <p>
+        <strong>Contributors kept not following the guidelines</strong>, they rarely
+        spoke before opening a PR. Issues kept being way too long with
+        all these uninteresting and unnecessary parts like "Suggested
+        fix" or "Root cause". All of that often <strong>related to no real
+        issue</strong> at all. All of that with "contributors" that
+        <strong>don’t answer</strong> when we ask questions,
+        <strong>or answer to another questions</strong> because why
+        not (and without forgetting bots speaking to each other to
+        confirm they’re reproducing the"issue").
+      </p>
+
+      <p>
+        <strong>That is boring. That is uninteresting. That isn’t fun.</strong>
+      </p>
+
+      <p>
+        So in the end of October, <strong>we decided to close PRs to external
+        contributors</strong>, on WeasyPrint and its dependencies.
+      </p>
+      <p>
+        It was sad, but necessary. Because <strong>if we don’t have fun when
+        working on WeasyPrint, we won’t do that for long</strong>.
+      </p>
+      <p>
+        We’re currently working on the next main version of
+        WeasyPrint. A few weeks ago, we had a look at the milestone to
+        check what will be in the release and… <strong>that’s the first
+        release since the begining of the year that we’re choosing
+        most of its content</strong>. That’ll be the first release of the year
+        (we don’t have so much days left to keep that statement true)
+        that isn’t AI-driven.
+      </p>
+
+      <p>
+        But now, as "contributors" can’t opened PR directly, they open
+        issues. And that could be nice, like having a discussion
+        before blindly sending code. But again, no.
+      </p>
+      <p>
+        They’re "happy to open a PR if you want" or want us to "review
+        my fork, I can’t open a PR".
+      </p>
+      <p>
+        <strong>The problem still here, code is sending blindly before any
+        discussion</strong>, just now it’s in issues with links to forks and
+        not in PRs.
+      </p>
+      <p>
+        46 of the 228 issues opened this year has been opened since
+        November 1st (data from 12/10/2026).
+      </p>
+      <p>
+        <strong>If rhythm stays like this, it means more than 500 issues per
+        year.</strong> And it’s not even real issues from real people most of
+        the time. For comparision, in the last couple of years, we
+        usually have around 200 issues per year.
+      </p>
+
+      <p>
+        <strong>It’s so fucking uninsteresting and not fun.</strong>
+      </p>
+      <p>
+        And to answer the part of "how do we feel today?": sad and
+        more than tired. <strong>AI and "contributors" make us loose
+        our time and our joy.</strong>
+        Even writing this article is time lost because of AI and
+        "contributors".
+      </p>
+    </section>
+
+    <section>
+      <h3>Frequently Asked Questions</h3>
+
+      <p>
+        After giving the talk at different conferences, some questions
+        came back. You may have them too, so we group the
+        questions/answers here.
+      </p>
+
+      <h4>Why do you Also Have More Internal PRs?</h4>
+      <p>
+        We tend to use more and more PRs when developing new features
+        or fixing bugs. It helps us to keep track of our work and make
+        it easier to build the changelog for new releases.
+      </p>
+
+      <h4>Why don’t you Move Away from GitHub?</h4>
+      <p>
+        That’s something we’re thinking about. Since its beginning,
+        WeasyPrint repository is on GitHub and so all the issues and
+        PRs history. We also have dependencies related to CI to launch
+        tests on OS we don’t have at home and to build the Windows
+        executable.
+      </p>
+
+      <h4>Wouldn’t be Interesting to Fight Fire with Fire and Also Use AI to Answer Automatically?</h4>
+      <p>
+        As said at the beginning, doing FOSS is deeply human-related
+        for us, we don’t want to remove more of that.
+      </p>
+      <p>
+        Also, a point that it’s not said in the article, we don’t want
+        to use AI because of the ecological, societal and social
+        impacts.
+      </p>
+
+      <h4>Why don’t you Explicitly Refused AI Contributions in the Guidelines?</h4>
+      <p>
+        We think that is indeed an easy rule, but also a rule that is
+        hard to apply. If the contribution indicated that it’s AI
+        generated, it’s easy. If not, we’d have to justify why we
+        think it’s AI and we don’t want to debate with someone arguing
+        that is not. Plus, AI is unable of keeping it short, the
+        simple "keep it short" rule cancels a lot of AI generated
+        contributions by itself.
+      </p>
+
+      <h4>Why don’t you Add Guidelines for AIs, Something Like <code>agents.md</code>?</h4>
+      <p>
+        First, we did a huge work to have the same organisation for
+        all the different projects and to have clean repository’s root,
+        that’s not to add new file(s) for bots.
+      </p>
+      <p>
+        Secondly, AI agents vendors claim that it’s super intelligent
+        and can read all the online ressources, we already have a
+        documentation and global contribution guidelines.
+      </p>
+
+      <h4>Did you Try to Build Stuff by Giving Specifications to AI tools?</h4>
+      <p>
+        Us, personnaly no. But WeasyPrint (and its dependencies)
+        follows specifications that are already accessible online,
+        with algorithms explained. With the number of PRs claiming to
+        have read the specifications and the poor results, it seems to
+        not work very well.
+      </p>
+
+      <h4>98% of the Things are Slop, but aren’t the 2% Worth it as it Helps Your Users?</h4>
+      <p>
+        We’re still wondering where these 2% are but let’s admit they
+        exist to answer. If the 98% make maintainers quitting their
+        maintaining role, is it worth it? Who is gonna check these PRs
+        and these security reports? No one.
+      </p>
+      <p>
+        And in general, it’s not worth it to break people’s will.
+      </p>
+    </section>
+  </article>
+{% endblock content %}
